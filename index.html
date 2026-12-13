@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111111"><meta name="description" content="A simple workout memory log.">
+<title>CK RepLog</title><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="shell">
+<header class="topbar"><a class="brand" href="#" id="brand-home"><img class="brand-logo" src="icon.png" alt=""> RepLog</a><button class="icon-btn" id="settings-shortcut" aria-label="Settings">⚙</button></header>
+<main>
+<section class="view active" id="home-view">
+ <div class="heading"><div><p class="eyebrow" id="today-label">WORKOUT LOG</p><h1>Workout days</h1></div><button class="btn primary" id="add-category">＋ Add day</button></div>
+ <div class="category-grid" id="category-list"></div>
+ <div class="empty hidden" id="empty-categories"><h2>No workout days yet</h2><p>Add a workout day to start saving your exercise weights.</p><button class="btn primary" id="empty-add-category">Add workout day</button></div>
+</section>
+<section class="view" id="category-view">
+ <button class="back" data-go="home">← Workout days</button>
+ <div class="heading"><div><p class="eyebrow">WORKOUT DAY</p><h1 id="category-title">Biceps</h1><p class="muted" id="category-subtitle"></p></div><button class="icon-btn" id="category-menu" aria-label="Workout day options">···</button></div>
+ <div class="section-head"><h2>Exercises</h2><button class="text-btn" id="add-exercise">＋ Add exercise</button></div>
+ <div class="exercise-list" id="exercise-list"></div>
+ <div class="empty hidden" id="empty-exercises"><p>No exercises added yet.</p><button class="btn outline" id="empty-add-exercise">Add an exercise</button></div>
+</section>
+<section class="view" id="history-view">
+ <div class="heading"><div><p class="eyebrow">SAVED WEIGHT CHANGES</p><h1>History</h1></div></div>
+ <select class="filter" id="history-filter" aria-label="Filter history"><option value="all">All workout days</option></select>
+ <div class="history-list" id="history-list"></div>
+ <div class="empty hidden" id="empty-history"><h2>No weight history yet</h2><p>When you add an exercise or update its weight, the record will appear here.</p></div>
+</section>
+<section class="view" id="settings-view">
+ <div class="heading"><div><p class="eyebrow">PREFERENCES</p><h1>Settings</h1></div></div>
+ <div class="settings-card"><h2>Data & backup</h2><p>Your records are stored in this browser on this device. Export a backup regularly.</p><div class="actions"><button class="btn outline" id="export-data">Export backup</button><button class="btn outline" id="import-data">Import backup</button><input hidden type="file" id="import-file" accept="application/json,.json"></div></div>
+ <div class="settings-card"><h2>About CK RepLog</h2><p>A simple place to remember what you trained and how much you lifted.</p><p class="muted small">Version 1.4.1 · Offline-first · Personal use</p><p class="muted small"><a href="https://repdb.co" target="_blank" rel="nofollow noopener">Exercise data by RepDB (repdb.co)</a></p></div>
+ <button class="text-btn danger" id="clear-data">Clear all app data</button>
+</section>
+</main>
+<nav class="bottom-nav"><button class="nav-item active" data-tab="home"><span>▦</span>Days</button><button class="nav-item" data-tab="history"><span>◷</span>History</button><button class="nav-item" data-tab="settings"><span>⚙</span>Settings</button></nav>
+</div>
+
+<dialog class="modal" id="category-dialog">
+ <form id="category-form">
+  <div class="modal-head"><h2 id="category-dialog-title">Add workout day</h2><button type="button" class="icon-btn close-dialog" data-close="category-dialog" aria-label="Close">×</button></div>
+  <label for="category-name">Workout day name</label><input id="category-name" maxlength="32" placeholder="e.g. Biceps" required>
+  <div class="modal-actions"><button type="button" class="btn outline" data-close="category-dialog">Cancel</button><button type="submit" class="btn primary">Save</button></div>
+ </form>
+</dialog>
+<dialog class="modal" id="exercise-dialog">
+ <form id="exercise-form">
+  <div class="modal-head"><h2 id="exercise-dialog-title">Add exercise</h2><button type="button" class="icon-btn close-dialog" data-close="exercise-dialog" aria-label="Close">×</button></div>
+  <section class="library-picker" id="library-picker">
+   <label for="exercise-search">Choose from RepDB exercise library</label>
+   <input id="exercise-search" type="search" autocomplete="off" placeholder="Search exercises…">
+   <div class="library-results" id="library-results" aria-label="Exercise suggestions"></div>
+   <p class="hint">Choose an exercise above, or type your own name below.</p>
+  </section>
+  <div class="selected-demo hidden" id="selected-demo"><div class="selected-demo-images"><img id="selected-demo-start" src="" alt="Starting position"><img id="selected-demo-peak" src="" alt="Movement position"></div><div class="selected-demo-copy"><strong id="selected-demo-name"></strong><p id="selected-demo-description"></p></div></div>
+  <label for="exercise-name">Exercise name</label><input id="exercise-name" maxlength="48" placeholder="e.g. Dumbbell curl" required>
+  <label for="exercise-weight">Weight used (kg)</label><input id="exercise-weight" type="number" min="0" step="0.25" inputmode="decimal" placeholder="e.g. 7.5">
+  <p class="hint">You can leave the weight empty and add it later.</p>
+  <div class="modal-actions"><button type="button" class="btn outline" data-close="exercise-dialog">Cancel</button><button type="submit" class="btn primary">Save exercise</button></div>
+ </form>
+</dialog>
+<dialog class="modal" id="session-dialog">
+ <div class="modal-head"><h2 id="session-title">Weight record</h2><button type="button" class="icon-btn" id="close-session" aria-label="Close">×</button></div>
+ <div id="session-content"></div>
+ <div class="modal-actions"><button type="button" class="btn outline danger-outline" id="delete-record">Delete record</button><button type="button" class="btn primary" id="done-session">Done</button></div>
+</dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body></html>
